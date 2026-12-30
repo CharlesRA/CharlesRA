@@ -12,12 +12,13 @@ const MOCHA = {
   mauve: '#cba6f7', blue: '#89b4fa', green: '#a6e3a1', peach: '#fab387', red: '#f38ba8', teal: '#94e2d5',
 }
 // One color per plugin, the same in the picture and in the list.
-const PLUGINS = { labels: '#cba6f7', theme: '#f5a9dc', notifs: '#fab387', plan: '#a6e3a1', tv: '#89b4fa' }
+const PLUGINS = { labels: '#cba6f7', theme: '#f5a9dc', notifs: '#fab387', pigment: '#f9e2af', plan: '#a6e3a1', tv: '#89b4fa' }
 const INK = '#11111b'
 const ICONS = {
   labels: '<path d="M3 8v4.17a2 2 0 0 0 .59 1.41l6.41 6.42a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83l-6.41-6.41a2 2 0 0 0-1.42-.59h-4.17a3 3 0 0 0-3 3z"/><path d="M7.5 9.5h.01"/>',
   theme: '<path d="M12 21a9 9 0 1 1 0-18c4.97 0 9 3.58 9 8 0 2.2-1.8 4-4 4h-2.500a2 2 0 0 0-1 3.750a1.300 1.300 0 0 1-1 2.250z"/><path d="M8.500 10.500h.01M12.500 7.500h.01M16.500 10.500h.01"/>',
   notifs: '<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>',
+  pigment: '<path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602-2.105 3.262-5.708 1.566-8.546l-4.890-7.260c-.42-.625-1.287-.803-1.936-.397a1.376 1.376 0 0 0-.41.397l-4.893 7.260c-1.695 2.838-1.035 6.441 1.567 8.546z"/>',
   plan: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.500a3.500 3.500 0 0 0 0-7h-8a3.500 3.500 0 0 1 0-7h3.500"/>',
   tv: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 3l-4 4l-4-4M10 11l4 2.500l-4 2.500z"/>',
 }
@@ -60,6 +61,7 @@ ${dot ? `<circle cx="35" cy="${y - 4}" r="4.500" fill="${dot}"/>` : ''}${text(do
 
     return `${text(516, y, index + 1, c.faint, `text-anchor="end" font-size="10.500" font-family="${MONO}"`)}${text(536, y, line, c.text, `xml:space="preserve" font-size="10.500" font-family="${MONO}"`)}${cover}`
   })
+  const swatch = (x, w, color, name, ink) => `${rect(x, 256, w, 18, 4, color)}${text(x + w / 2, 269, name, ink, `text-anchor="middle" font-size="11" font-family="${MONO}"`)}`
   const station = (x, y, color, label) => `<circle cx="${x}" cy="${y}" r="6.500" fill="${c.base}" stroke="${color}" stroke-width="3"/>${text(x, y + 23, label, c.text, 'text-anchor="middle" font-size="11"')}`
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 572" width="880" height="572" font-family="${SANS}" font-size="13">
@@ -85,6 +87,9 @@ ${text(180, 116, 'The report page has no export yet, so', c.text)}
 ${text(180, 136, 'I looked at how invoices do it.', c.text)}
 ${text(180, 172, 'I would write the PDF page by page:', c.text)}
 ${text(180, 192, 'large reports stay light in memory.', c.text)}
+${text(180, 228, 'The button would use your two purples:', c.text)}
+${swatch(186, 86, '#7c3aed', 'var(--brand)', '#ffffff')}${swatch(280, 58, '#ddd6fe', '#ddd6fe', '#000000')}
+${outline('pigment', 'pigment-cc', 176, 246, 296, 36, 10, 356)}
 ${rect(326, 292, 218, 34, 12, c.surface)}${text(435, 314, 'Good idea. Go ahead with it.', c.text, 'text-anchor="middle"')}
 ${text(180, 354, 'On it. The export works, and I am adding the', c.text)}
 ${text(180, 374, 'Download button to the report page.', c.text)}

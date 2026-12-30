@@ -4,7 +4,7 @@ I build plugins that make Claude Code nicer to look at and easier to follow.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/desk-dark.svg">
-  <img src="assets/desk-light.svg" width="100%" alt="A Claude Code session where each plugin outlines what it adds: session-labels in the sidebar, catppuccin-desktop around the window, catppuccin-notifs above the message box, vibing-tv in a browser window and plan-card beside it">
+  <img src="assets/desk-light.svg" width="100%" alt="A Claude Code session where each plugin outlines what it adds: session-labels in the sidebar, catppuccin-desktop around the window, pigment-cc in a reply, catppuccin-notifs above the message box, vibing-tv in a browser window and plan-card beside it">
 </picture>
 
 <table>
@@ -21,6 +21,10 @@ I build plugins that make Claude Code nicer to look at and easier to follow.
     <td><b><a href="https://github.com/CharlesRA/catppuccin-desktop">catppuccin-desktop</a></b><br>The Catppuccin theme for the desktop app: Latte in light mode, Mocha in dark mode.</td>
   </tr>
   <tr>
+    <td><a href="https://github.com/CharlesRA/pigment-cc"><img src="assets/pigment.svg" width="44" alt=""></a></td>
+    <td><b><a href="https://github.com/CharlesRA/pigment-cc">pigment-cc</a></b><br>See the color behind every color code, in Claude's replies and under its file edits.</td>
+  </tr>
+  <tr>
     <td><a href="https://github.com/CharlesRA/plan-card"><img src="assets/plan.svg" width="44" alt=""></a></td>
     <td><b><a href="https://github.com/CharlesRA/plan-card">plan-card</a></b><br>The plan you validated with Claude, as a card that reviewers read right in the pull request.</td>
   </tr>
@@ -32,7 +36,7 @@ I build plugins that make Claude Code nicer to look at and easier to follow.
 
 ## Try one
 
-The first four install from the same marketplace, [claude-mods](https://github.com/CharlesRA/claude-mods):
+The first five install from the same marketplace, [claude-mods](https://github.com/CharlesRA/claude-mods):
 
 ```bash
 claude plugin marketplace add CharlesRA/claude-mods
